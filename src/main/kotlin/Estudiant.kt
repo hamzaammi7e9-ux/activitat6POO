@@ -1,10 +1,10 @@
 package practica.grup.estudiants
 
 class Estudiant {
-    var dni: String = "5582013F"
-    var nom: String = "Anonim"
-    var cognoms: String = "Anonimez"
-    var notaFinal : Double = 0.0
+    private var dni: String = "5582013F"
+    private var nom: String = "Anonim"
+    private var cognoms: String = "Anonimez"
+    private var notaFinal : Double = 0.0
 
     constructor()
 
@@ -43,11 +43,11 @@ class Estudiant {
         this.cognoms = cognoms
     }
 
-    fun getNotaFinal() : Double {
+    fun getNotaFinalEstudiant() : Double {
         return notaFinal
     }
 
-    fun setNotaFinal(nota : Double){
+    fun setNotaFinalEstudiant(nota : Double){
         this.notaFinal = nota
     }
 

@@ -1,7 +1,9 @@
 package practica.grup.estudiants
 
+import org.intellij.lang.annotations.PrintFormat
 import java.util.LinkedList
 import java.util.Scanner
+import javax.sound.sampled.Port
 
 val sc = Scanner(System.`in`)
 
@@ -12,21 +14,41 @@ fun main() {
 
 fun crearGrup(){
     val nouGrup = Grup()
-    val llistaEstudiants = nouGrup.llistaEstudiants
+    val llistaEstudiants = nouGrup.getLlistaEstudiants()
     println("Introdueix el nom del grup que vols crear")
     nouGrup.setNomGrup(sc.next())
-    println("Introdueix el nom del professor que vols afegir al grup")
-    nouGrup.setTutor(sc.next())
+    val tutor = crearTutor()
+    nouGrup.setTutor(tutor)
     println("A continuació afegeix estudiants al grup (enter en blanc per acabar): ")
     afegirEstudiants(llistaEstudiants)
     println("Grup creat!")
     gestionarGrup(nouGrup)
 }
 
+fun crearTutor() : Professor {
+    val tutor: Professor = Professor()
+    println("A continuació introdueix les dades del tutor del grup: ")
+
+    println("Nom del tutor:")
+    tutor.setNom(sc.next())
+
+    println("Cognoms del tutor:")
+    tutor.setCognoms(sc.next())
+
+    println("Formació del tutor:")
+    tutor.setFormacio(sc.next())
+
+    return tutor
+}
+
 fun afegirEstudiants(llistaEstudiants: MutableList<Estudiant>) {
-    while(sc.hasNext()) {
+    var continuar = "s"
+    while(continuar == "s") {
         var nouEstudiant = crearEstudiant()
         llistaEstudiants.add(nouEstudiant)
+        println("Estudiant afegit correctament.")
+        println("Vols afegir-ne un altre? (s/n):")
+        continuar = sc.next()
     }
 }
 fun gestionarGrup(grup : Grup){
@@ -56,7 +78,7 @@ fun crearEstudiant() : Estudiant{
     println("Introdueix el cognom de l'estudiant")
     estudiant.setCognomsEstudiant(sc.next())
     println("Introdueix la nota final de l'estudiant: ")
-    estudiant.setNotaFinal(sc.nextDouble())
+    estudiant.setNotaFinalEstudiant(sc.nextDouble())
 
     return estudiant
 

@@ -1,9 +1,9 @@
 package practica.grup.estudiants
 
 class Grup {
-    var nom: String = "Grup"
-    var llistaEstudiants: MutableList<Estudiant> = mutableListOf()
-    var tutor : String = "Manuel"
+    private var nom: String = "Grup"
+    private var llistaEstudiants: MutableList<Estudiant> = mutableListOf()
+    private var tutor : Professor = Professor()
 
     constructor()
 
@@ -12,7 +12,7 @@ class Grup {
         this.llistaEstudiants = llistaEstudiants
     }
 
-    constructor(nom: String, llistaEstudiants: MutableList<Estudiant>, tutor : String) : this() {
+    constructor(nom: String, llistaEstudiants: MutableList<Estudiant>, tutor : Professor) : this() {
         this.nom = nom
         this.llistaEstudiants = llistaEstudiants
         this.tutor = tutor
@@ -26,7 +26,7 @@ class Grup {
         this.nom = nom
     }
 
-    fun getLlistaEstudiants(): List<Estudiant>{
+    fun getLlistaEstudiants(): MutableList<Estudiant>{
         return llistaEstudiants
     }
 
@@ -34,11 +34,11 @@ class Grup {
         this.llistaEstudiants = estudiants
     }
 
-    fun getTutor(): String{
+    fun getTutor(): Professor{
         return tutor
     }
 
-    fun setTutor(tutor: String){
+    fun setTutor(tutor: Professor){
         this.tutor = tutor
     }
 
@@ -46,7 +46,7 @@ class Grup {
     public fun numAprovats() : Int{
         var aprovats = 0
         for(estudiant in llistaEstudiants){
-            var nota = estudiant.getNotaFinal()
+            var nota = estudiant.getNotaFinalEstudiant()
             if(nota >=5){
                 aprovats++
             }
@@ -55,10 +55,10 @@ class Grup {
         return aprovats
     }
 
-    public fun estudiantsAprovats() : List<Estudiant>{
+    public fun estudiantsAprovats() : MutableList<Estudiant>{
         var llistaAprovats : MutableList<Estudiant> = mutableListOf()
         for(estudiant in llistaEstudiants){
-            var nota = estudiant.getNotaFinal()
+            var nota = estudiant.getNotaFinalEstudiant()
             if(nota >=5){
                 llistaAprovats.add(estudiant)
             }

@@ -1,9 +1,9 @@
 package practica.grup.estudiants
 
 class Professor {
-    var nom: String = "Anonim"
-    var cognoms: String = "Anonimez"
-    var formacio : String = "Enginyeria Informatica"
+    private var nom: String = "Anonim"
+    private var cognoms: String = "Anonimez"
+    private var formacio : String = "Enginyeria Informatica"
 
     constructor()
 
